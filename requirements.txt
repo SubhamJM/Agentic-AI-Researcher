@@ -6,3 +6,4 @@ tavily
 ipykernel
 langchain_google_genai
 langchain_groq
+streamlit
