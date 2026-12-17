@@ -1,5 +1,6 @@
 import streamlit as st
 from graph.graph import graph
+from graph.state import create_initial_state
 from pprint import pprint
 
 st.title("Research Assistant")
@@ -8,16 +9,7 @@ st.write("Welcome to the Research Assistant! This tool helps you explore researc
 topic = st.text_input("Enter the research topic:")
 if st.button("Start Research"):
     if topic:
-        research_state = {
-            "topic": topic,
-            "missing_aspects": [],
-            "queries": [],
-            "results": {},
-            "citations": {},
-            "summary": "",
-            "iteration": 0,
-            "is_complete": False
-        }
+        research_state = create_initial_state(topic)
         st.write(f"Starting research on: {topic}")
         response = graph.invoke(research_state)
         st.write("Final Summary:")
