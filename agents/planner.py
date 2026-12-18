@@ -2,7 +2,7 @@ from graph.state import ResearchState
 from utils.llms import llm1_with_structured_output
 
 
-def generate_queries(state: ResearchState) -> ResearchState:
+def generate_queries(state: ResearchState) -> dict:
     topic = state.get("topic", "There was an error in getting the topic")
     summary = state.get("summary", "")
 
@@ -13,4 +13,4 @@ def generate_queries(state: ResearchState) -> ResearchState:
     Generate 1-3 NEW queries that address gaps not yet covered."""
     response = llm1_with_structured_output.invoke(prompt)
 
-    return {**state, "queries": response.queries}
+    return {"queries": response.queries}

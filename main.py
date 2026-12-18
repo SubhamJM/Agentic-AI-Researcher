@@ -11,7 +11,7 @@ if st.button("Start Research"):
     if topic:
         research_state = create_initial_state(topic)
         st.write(f"Starting research on: {topic}")
-        response = graph.invoke(research_state)
+        response = graph.invoke(research_state, config={"max_concurrency": 3})
         st.write("Final Summary:")
         st.write(response.get("summary", "No summary generated."))
         st.write("Citations:")
@@ -22,5 +22,3 @@ if st.button("Start Research"):
         pprint(response)
     else:
         st.error("Please enter a research topic to start.")
-
-    
