@@ -43,4 +43,4 @@ builder.add_conditional_edges("check_completion",
                               route_after_reflection,
                               {"complete": END, "continue": "generate_queries"})
 
-graph = builder.compile()
+graph = builder.compile(name="Agentic AI Researcher")

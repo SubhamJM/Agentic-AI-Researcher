@@ -2,7 +2,7 @@
 
 An autonomous, multi-agent deep research assistant that transforms natural-language questions into structured, evidence-grounded reports with verifiable citations. Built with Python, LangGraph, Tavily and Streamlit, the project combines parallel web research, retrieval-augmented generation (RAG), LLM-as-a-Judge evaluation and iterative refinement.
 
-> **Development status:** The core research workflow, parallel web search and extraction, structured reports, claim-level citation validation, LLM-as-a-Judge and feedback-driven refinement are implemented. This README describes the intended finished system. Local Qwen inference, LangSmith observability and report export are upcoming features.
+> **Development status:** The core research workflow, parallel web search and extraction, structured reports, claim-level citation validation, LLM-as-a-Judge, feedback-driven refinement, configurable local inference and LangSmith tracing are implemented. This README describes the intended finished system. Research progress display, report export and quality evaluation are upcoming features.
 
 ## Features
 
@@ -90,13 +90,12 @@ Agentic-AI-Researcher/
 
 ## Getting started
 
-The instructions below run the current Gemini-powered application.
-
 ### Prerequisites
 
 - Python 3.14 or later, as specified in `pyproject.toml`.
 - uv installed.
-- Google Gemini and Tavily API credentials.
+- Tavily API credentials.
+- Ollama for local Qwen inference, or a Google API key for Gemini.
 
 ### Installation
 
@@ -106,12 +105,53 @@ cd Agentic-AI-Researcher
 uv sync
 ```
 
-Create a `.env` file in the project root with the following variables.
+Copy the example configuration and fill in your Tavily API key.
+
+```bash
+cp .env.example .env
+```
+
+### Local Qwen inference
+
+Install Ollama and download the configured model.
+
+```bash
+ollama pull qwen3.5:4b
+```
+
+Start `ollama serve` if the Ollama service is not already running. The relevant `.env` values are:
 
 ```dotenv
+LLM_PROVIDER=ollama
+OLLAMA_MODEL=qwen3.5:4b
+OLLAMA_BASE_URL=http://localhost:11434
+OLLAMA_CONTEXT_SIZE=32768
+TAVILY_API_KEY=your_tavily_api_key
+```
+
+Set `OLLAMA_MODEL` to any installed model that supports structured outputs. To override a particular agent's model, set `PLANNER_MODEL`, `WRITER_MODEL` or `JUDGE_MODEL`.
+
+### Gemini alternative
+
+```dotenv
+LLM_PROVIDER=gemini
 GOOGLE_API_KEY=your_google_api_key
 TAVILY_API_KEY=your_tavily_api_key
 ```
+
+### LangSmith observability (optional)
+
+Create a LangSmith API key and configure the following values in `.env`.
+
+```dotenv
+LANGSMITH_TRACING=true
+LANGSMITH_API_KEY=your_langsmith_api_key
+LANGSMITH_PROJECT=agentic-ai-researcher
+```
+
+After a research run, open the corresponding [LangSmith](https://smith.langchain.com/) project to inspect the graph, parallel branches, LLM calls and structured judge responses. Tavily Search and Extract appear as individual tool spans, with latency and errors available for debugging. Model token usage is reported when provided by the inference provider.
+
+Tracing is disabled in the example configuration. Enabling it sends research questions, retrieved evidence, prompts and outputs to LangSmith.
 
 ### Run the application
 
@@ -120,8 +160,6 @@ uv run streamlit run main.py
 ```
 
 Open the Streamlit URL printed in the terminal, enter a research topic and select **Start Research**. The current workflow generates an executive summary, findings with clickable citations, open questions and cited evidence excerpts.
-
-The finished version will add configuration for Ollama and LangSmith alongside the existing Gemini integration.
 
 ## Example research question
 
@@ -143,8 +181,8 @@ The planned evaluation framework compares research runs with and without claim-l
 - [x] Structured report generation and citation reference validation
 - [x] Claim-level LLM-as-a-Judge evaluation
 - [x] Targeted follow-up research and claim refinement
-- [ ] Configurable Qwen and Ollama integration
-- [ ] LangSmith tracing and observability
+- [x] Configurable Qwen and Ollama integration
+- [x] LangSmith tracing and observability
 - [ ] Research progress display and Markdown report export
 - [ ] Research quality evaluation and automated tests
 

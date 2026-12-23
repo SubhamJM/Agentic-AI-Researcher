@@ -6,4 +6,6 @@ tavily
 ipykernel
 langchain_google_genai
 langchain_groq
+langchain-ollama
+langsmith
 streamlit
