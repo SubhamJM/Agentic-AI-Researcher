@@ -1,4 +1,5 @@
 from typing import Annotated, TypedDict
+from graph.schemas import Source, Evidence, ReportOutput
 
 
 def merge_dicts(left: dict, right: dict) -> dict:
@@ -9,7 +10,9 @@ class ResearchState(TypedDict):
     missing_aspects: list[str]
     queries: list[str]
     results: Annotated[dict[str, str], merge_dicts]
-    citations: Annotated[dict[str, str], merge_dicts]
+    sources: Annotated[dict[str, Source], merge_dicts]
+    evidence: Annotated[dict[str, Evidence], merge_dicts]
+    report: ReportOutput | None
     summary: str
     iteration: int
     is_complete: bool
@@ -24,7 +27,9 @@ def create_initial_state(topic: str) -> ResearchState:
         "missing_aspects": [],
         "queries": [],
         "results": {},
-        "citations": {},
+        "sources": {},
+        "evidence": {},
+        "report": None,
         "summary": "",
         "iteration": 0,
         "is_complete": False

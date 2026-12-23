@@ -2,7 +2,7 @@
 
 An autonomous, multi-agent deep research assistant that transforms natural-language questions into structured, evidence-grounded reports with verifiable citations. Built with Python, LangGraph, Tavily and Streamlit, the project combines parallel web research, retrieval-augmented generation (RAG), LLM-as-a-Judge evaluation and iterative refinement.
 
-> **Development status:** The core research workflow, parallel web search and completeness-based reflection loop are implemented. This README describes the intended finished system. Claim-level citations, factual evaluation, local Qwen inference, LangSmith observability and report export are upcoming features.
+> **Development status:** The core research workflow, parallel web search and extraction, structured reports, claim-level citation validation, LLM-as-a-Judge and feedback-driven refinement are implemented. This README describes the intended finished system. Local Qwen inference, LangSmith observability and report export are upcoming features.
 
 ## Features
 
@@ -43,7 +43,7 @@ flowchart TD
 3. **Aggregate** — LangGraph reducers merge branch results. Retrieved sources and excerpts are deduplicated and assigned identifiers.
 4. **Synthesize** — The Writer Agent generates a structured report with references to collected evidence.
 5. **Evaluate** — The Judge Agent checks research coverage and classifies claims according to the support provided by their cited evidence.
-6. **Refine** — Conditional routing triggers focused follow-up research and revisions when additional evidence is required. An iteration limit bounds execution.
+6. **Refine** — Conditional routing sends judge feedback to the planner and writer for focused follow-up research and revision. The workflow reviews each new draft and stops after at most three research iterations.
 7. **Publish** — The final report presents supported findings, original source links and unresolved research gaps.
 
 LangSmith provides visibility into the orchestration throughout these stages. LangGraph maintains the shared research state in memory, and Streamlit invokes the workflow directly.
@@ -119,7 +119,7 @@ TAVILY_API_KEY=your_tavily_api_key
 uv run streamlit run main.py
 ```
 
-Open the Streamlit URL printed in the terminal, enter a research topic and select **Start Research**. The current workflow generates a summary and lists its collected sources.
+Open the Streamlit URL printed in the terminal, enter a research topic and select **Start Research**. The current workflow generates an executive summary, findings with clickable citations, open questions and cited evidence excerpts.
 
 The finished version will add configuration for Ollama and LangSmith alongside the existing Gemini integration.
 
@@ -139,9 +139,10 @@ The planned evaluation framework compares research runs with and without claim-l
 - [x] LangGraph workflow with iterative research and conditional routing
 - [x] Parallel web research with dynamic dispatch and state reducers
 - [x] Basic Streamlit interface and source collection
-- [ ] Webpage extraction, source deduplication and claim-level citations
-- [ ] Structured report generation and factual LLM-as-a-Judge evaluation
-- [ ] Targeted follow-up research and claim refinement
+- [x] Webpage extraction, source deduplication and claim-level citations
+- [x] Structured report generation and citation reference validation
+- [x] Claim-level LLM-as-a-Judge evaluation
+- [x] Targeted follow-up research and claim refinement
 - [ ] Configurable Qwen and Ollama integration
 - [ ] LangSmith tracing and observability
 - [ ] Research progress display and Markdown report export
