@@ -15,13 +15,14 @@ class ResearchState(TypedDict):
     report: ReportOutput | None
     summary: str
     iteration: int
+    max_iterations: int
     is_complete: bool
 
 
 class ResearcherState(TypedDict):
     query: str
 
-def create_initial_state(topic: str) -> ResearchState:
+def create_initial_state(topic: str, max_iterations: int = 3) -> ResearchState:
     return {
         "topic": topic,
         "missing_aspects": [],
@@ -32,5 +33,6 @@ def create_initial_state(topic: str) -> ResearchState:
         "report": None,
         "summary": "",
         "iteration": 0,
+        "max_iterations": max_iterations,
         "is_complete": False
     }

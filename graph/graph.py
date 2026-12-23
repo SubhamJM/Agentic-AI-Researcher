@@ -17,7 +17,7 @@ def dispatch_researchers(state: ResearchState):
 
 
 def route_after_reflection(state: ResearchState) -> str:
-    if state.get("is_complete", False) or state.get("iteration", 0) >= 3:
+    if state.get("is_complete", False) or state.get("iteration", 0) >= state.get("max_iterations", 3):
         return "complete"
     else:
         return "continue"

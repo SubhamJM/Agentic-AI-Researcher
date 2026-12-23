@@ -2,7 +2,7 @@
 
 An autonomous, multi-agent deep research assistant that transforms natural-language questions into structured, evidence-grounded reports with verifiable citations. Built with Python, LangGraph, Tavily and Streamlit, the project combines parallel web research, retrieval-augmented generation (RAG), LLM-as-a-Judge evaluation and iterative refinement.
 
-> **Development status:** The core research workflow, parallel web search and extraction, structured reports, claim-level citation validation, LLM-as-a-Judge, feedback-driven refinement, configurable local inference and LangSmith tracing are implemented. This README describes the intended finished system. Research progress display, report export and quality evaluation are upcoming features.
+> **Development status:** The core research workflow, parallel web search and extraction, structured reports, claim-level citation validation, LLM-as-a-Judge, feedback-driven refinement, configurable local inference, LangSmith tracing, live research progress and Markdown export are implemented. Research quality evaluation is the remaining planned feature.
 
 ## Features
 
@@ -159,7 +159,7 @@ Tracing is disabled in the example configuration. Enabling it sends research que
 uv run streamlit run main.py
 ```
 
-Open the Streamlit URL printed in the terminal, enter a research topic and select **Start Research**. The current workflow generates an executive summary, findings with clickable citations, open questions and cited evidence excerpts.
+Open the Streamlit URL printed in the terminal, enter a research topic, choose a maximum of one to three research rounds and select **Start Research**. The dashboard shows live planning, search and review progress. The final report includes findings with clickable citations, open questions and cited evidence excerpts. Use **Download Markdown report** to save it locally. The completed report remains available while the browser session is active.
 
 ## Example research question
 
@@ -183,7 +183,7 @@ The planned evaluation framework compares research runs with and without claim-l
 - [x] Targeted follow-up research and claim refinement
 - [x] Configurable Qwen and Ollama integration
 - [x] LangSmith tracing and observability
-- [ ] Research progress display and Markdown report export
+- [x] Research progress display and Markdown report export
 - [ ] Research quality evaluation and automated tests
 
 ## Project goals
